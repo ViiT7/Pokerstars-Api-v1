@@ -1,0 +1,262 @@
+{
+  "captures_debug/fullHandCards_RIVER_1_FHD.png": {
+    "image_path": "captures_debug/fullHandCards_RIVER_1_FHD.png",
+    "image_size": [
+      1024,
+      734
+    ],
+    "board_cards": [
+      {
+        "card_id": "board_1",
+        "template_matching": null,
+        "smart_ocr": {
+          "rank": "4",
+          "method": "smart_ocr"
+        },
+        "final_result": "4",
+        "confidence": 0.32000000000000006
+      },
+      {
+        "card_id": "board_2",
+        "template_matching": null,
+        "smart_ocr": {
+          "rank": "5",
+          "method": "smart_ocr"
+        },
+        "final_result": "5",
+        "confidence": 0.32000000000000006
+      },
+      {
+        "card_id": "board_3",
+        "template_matching": null,
+        "smart_ocr": {
+          "rank": "4",
+          "method": "smart_ocr"
+        },
+        "final_result": "4",
+        "confidence": 0.32000000000000006
+      },
+      {
+        "card_id": "board_4",
+        "template_matching": null,
+        "smart_ocr": {
+          "rank": "5",
+          "method": "smart_ocr"
+        },
+        "final_result": "5",
+        "confidence": 0.32000000000000006
+      },
+      {
+        "card_id": "board_5",
+        "template_matching": null,
+        "smart_ocr": {
+          "rank": "7",
+          "method": "smart_ocr"
+        },
+        "final_result": "7",
+        "confidence": 0.32000000000000006
+      }
+    ],
+    "player_cards": [
+      {
+        "card_id": "player_1",
+        "template_matching": null,
+        "smart_ocr": {
+          "rank": "Q",
+          "method": "smart_ocr"
+        },
+        "final_result": "Q",
+        "confidence": 0.32000000000000006
+      },
+      {
+        "card_id": "player_2",
+        "template_matching": null,
+        "smart_ocr": {
+          "rank": "5",
+          "method": "smart_ocr"
+        },
+        "final_result": "5",
+        "confidence": 0.32000000000000006
+      }
+    ],
+    "pot": null,
+    "hero_stack": null
+  },
+  "captures_hd\\noHandCards_2_FLOP_FHD.png": {
+    "image_path": "captures_hd\\noHandCards_2_FLOP_FHD.png",
+    "image_size": [
+      1213,
+      864
+    ],
+    "board_cards": [
+      {
+        "card_id": "board_1",
+        "template_matching": null,
+        "smart_ocr": {
+          "rank": "Q",
+          "method": "smart_ocr"
+        },
+        "final_result": "Q",
+        "confidence": 0.32000000000000006
+      },
+      {
+        "card_id": "board_2",
+        "template_matching": null,
+        "smart_ocr": {
+          "rank": "Q",
+          "method": "smart_ocr"
+        },
+        "final_result": "Q",
+        "confidence": 0.32000000000000006
+      },
+      {
+        "card_id": "board_3",
+        "template_matching": null,
+        "smart_ocr": {
+          "rank": "Q",
+          "method": "smart_ocr"
+        },
+        "final_result": "Q",
+        "confidence": 0.32000000000000006
+      },
+      {
+        "card_id": "board_4",
+        "template_matching": null,
+        "smart_ocr": {
+          "rank": "X",
+          "method": "smart_ocr"
+        },
+        "final_result": "X",
+        "confidence": 0.0
+      },
+      {
+        "card_id": "board_5",
+        "template_matching": null,
+        "smart_ocr": {
+          "rank": "X",
+          "method": "smart_ocr"
+        },
+        "final_result": "X",
+        "confidence": 0.0
+      }
+    ],
+    "player_cards": [
+      {
+        "card_id": "player_1",
+        "template_matching": {
+          "rank": "3",
+          "score": 0.5512535572052002,
+          "ratio": 0.55
+        },
+        "smart_ocr": {
+          "rank": "X",
+          "method": "smart_ocr"
+        },
+        "final_result": "3",
+        "confidence": 0.3307521343231201
+      },
+      {
+        "card_id": "player_2",
+        "template_matching": null,
+        "smart_ocr": {
+          "rank": "X",
+          "method": "smart_ocr"
+        },
+        "final_result": "X",
+        "confidence": 0.0
+      }
+    ],
+    "pot": null,
+    "hero_stack": null
+  },
+  "captures_debug\\fullHandCards_RIVER_1_FHD.png": {
+    "image_path": "captures_debug\\fullHandCards_RIVER_1_FHD.png",
+    "image_size": [
+      1024,
+      734
+    ],
+    "board_cards": [
+      {
+        "card_id": "board_1",
+        "is_orange": false,
+        "template_matching": null,
+        "smart_ocr": {
+          "rank": "4",
+          "method": "smart_ocr"
+        },
+        "final_result": "4",
+        "confidence": 0.32000000000000006
+      },
+      {
+        "card_id": "board_2",
+        "is_orange": false,
+        "template_matching": null,
+        "smart_ocr": {
+          "rank": "5",
+          "method": "smart_ocr"
+        },
+        "final_result": "5",
+        "confidence": 0.32000000000000006
+      },
+      {
+        "card_id": "board_3",
+        "is_orange": false,
+        "template_matching": null,
+        "smart_ocr": {
+          "rank": "4",
+          "method": "smart_ocr"
+        },
+        "final_result": "4",
+        "confidence": 0.32000000000000006
+      },
+      {
+        "card_id": "board_4",
+        "is_orange": false,
+        "template_matching": null,
+        "smart_ocr": {
+          "rank": "5",
+          "method": "smart_ocr"
+        },
+        "final_result": "5",
+        "confidence": 0.32000000000000006
+      },
+      {
+        "card_id": "board_5",
+        "is_orange": false,
+        "template_matching": null,
+        "smart_ocr": {
+          "rank": "7",
+          "method": "smart_ocr"
+        },
+        "final_result": "7",
+        "confidence": 0.32000000000000006
+      }
+    ],
+    "player_cards": [
+      {
+        "card_id": "player_1",
+        "is_orange": false,
+        "template_matching": null,
+        "smart_ocr": {
+          "rank": "Q",
+          "method": "smart_ocr"
+        },
+        "final_result": "Q",
+        "confidence": 0.32000000000000006
+      },
+      {
+        "card_id": "player_2",
+        "is_orange": false,
+        "template_matching": null,
+        "smart_ocr": {
+          "rank": "5",
+          "method": "smart_ocr"
+        },
+        "final_result": "5",
+        "confidence": 0.32000000000000006
+      }
+    ],
+    "pot": null,
+    "hero_stack": null
+  }
+}

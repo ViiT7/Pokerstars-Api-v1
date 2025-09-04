@@ -1,0 +1,376 @@
+{
+  "patterns": {
+    "pattern_0": {
+      "features": {
+        "mean_intensity": 221.33383394121432,
+        "std_intensity": 64.70986616009084,
+        "size": [
+          79,
+          59
+        ],
+        "aspect_ratio": 0.7468354430379747,
+        "contrast_ratio": 0.2923631918709618,
+        "edge_density": 0.09139669598798542,
+        "histogram": [
+          217.0,
+          164.0,
+          89.0,
+          64.0,
+          71.0,
+          71.0,
+          242.0,
+          3743.0
+        ]
+      },
+      "ocr_result": "unknown",
+      "correct_rank": "4",
+      "confidence": 1.0
+    },
+    "pattern_1": {
+      "features": {
+        "mean_intensity": 216.1576754385965,
+        "std_intensity": 69.44722790016507,
+        "size": [
+          80,
+          57
+        ],
+        "aspect_ratio": 0.7125,
+        "contrast_ratio": 0.32128041606319374,
+        "edge_density": 0.09583333333333334,
+        "histogram": [
+          257.0,
+          186.0,
+          105.0,
+          88.0,
+          64.0,
+          82.0,
+          259.0,
+          3519.0
+        ]
+      },
+      "ocr_result": "unknown",
+      "correct_rank": "5",
+      "confidence": 1.0
+    },
+    "pattern_2": {
+      "features": {
+        "mean_intensity": 224.1976985040276,
+        "std_intensity": 61.772318827280586,
+        "size": [
+          79,
+          55
+        ],
+        "aspect_ratio": 0.6962025316455697,
+        "contrast_ratio": 0.2755261059299896,
+        "edge_density": 0.07779056386651323,
+        "histogram": [
+          161.0,
+          147.0,
+          88.0,
+          71.0,
+          45.0,
+          70.0,
+          157.0,
+          3606.0
+        ]
+      },
+      "ocr_result": "unknown",
+      "correct_rank": "3",
+      "confidence": 1.0
+    },
+    "pattern_3": {
+      "features": {
+        "mean_intensity": 229.65818181818182,
+        "std_intensity": 47.82562527618276,
+        "size": [
+          80,
+          55
+        ],
+        "aspect_ratio": 0.6875,
+        "contrast_ratio": 0.20824699079976977,
+        "edge_density": 0.07886363636363636,
+        "histogram": [
+          0.0,
+          0.0,
+          267.0,
+          118.0,
+          79.0,
+          85.0,
+          188.0,
+          3663.0
+        ]
+      },
+      "ocr_result": "unknown",
+      "correct_rank": "5",
+      "confidence": 1.0
+    },
+    "pattern_4": {
+      "features": {
+        "mean_intensity": 207.5229846768821,
+        "std_intensity": 75.95634604688196,
+        "size": [
+          79,
+          57
+        ],
+        "aspect_ratio": 0.7215189873417721,
+        "contrast_ratio": 0.36601413653117837,
+        "edge_density": 0.10815012214079503,
+        "histogram": [
+          344.0,
+          217.0,
+          120.0,
+          110.0,
+          92.0,
+          105.0,
+          282.0,
+          3233.0
+        ]
+      },
+      "ocr_result": "unknown",
+      "correct_rank": "7",
+      "confidence": 1.0
+    },
+    "pattern_5": {
+      "features": {
+        "mean_intensity": 179.6105461393597,
+        "std_intensity": 73.96727353067958,
+        "size": [
+          45,
+          59
+        ],
+        "aspect_ratio": 1.3111111111111111,
+        "contrast_ratio": 0.41182032525689455,
+        "edge_density": 0.2768361581920904,
+        "histogram": [
+          66.0,
+          99.0,
+          252.0,
+          436.0,
+          276.0,
+          142.0,
+          177.0,
+          1207.0
+        ]
+      },
+      "ocr_result": "unknown",
+      "correct_rank": "Q",
+      "confidence": 1.0
+    },
+    "pattern_6": {
+      "features": {
+        "mean_intensity": 228.2497982243745,
+        "std_intensity": 50.73465279181496,
+        "size": [
+          42,
+          59
+        ],
+        "aspect_ratio": 1.4047619047619047,
+        "contrast_ratio": 0.22227687904434287,
+        "edge_density": 0.1327683615819209,
+        "histogram": [
+          2.0,
+          3.0,
+          102.0,
+          110.0,
+          120.0,
+          81.0,
+          98.0,
+          1962.0
+        ]
+      },
+      "ocr_result": "unknown",
+      "correct_rank": "5",
+      "confidence": 1.0
+    },
+    "pattern_7": {
+      "features": {
+        "mean_intensity": 221.33383394121432,
+        "std_intensity": 64.70986616009084,
+        "size": [
+          79,
+          59
+        ],
+        "aspect_ratio": 0.7468354430379747,
+        "contrast_ratio": 0.2923631918709618,
+        "edge_density": 0.09139669598798542,
+        "histogram": [
+          217.0,
+          164.0,
+          89.0,
+          64.0,
+          71.0,
+          71.0,
+          242.0,
+          3743.0
+        ]
+      },
+      "ocr_result": "unknown",
+      "correct_rank": "4",
+      "confidence": 1.0
+    },
+    "pattern_8": {
+      "features": {
+        "mean_intensity": 216.1576754385965,
+        "std_intensity": 69.44722790016507,
+        "size": [
+          80,
+          57
+        ],
+        "aspect_ratio": 0.7125,
+        "contrast_ratio": 0.32128041606319374,
+        "edge_density": 0.09583333333333334,
+        "histogram": [
+          257.0,
+          186.0,
+          105.0,
+          88.0,
+          64.0,
+          82.0,
+          259.0,
+          3519.0
+        ]
+      },
+      "ocr_result": "unknown",
+      "correct_rank": "5",
+      "confidence": 1.0
+    },
+    "pattern_9": {
+      "features": {
+        "mean_intensity": 224.1976985040276,
+        "std_intensity": 61.772318827280586,
+        "size": [
+          79,
+          55
+        ],
+        "aspect_ratio": 0.6962025316455697,
+        "contrast_ratio": 0.2755261059299896,
+        "edge_density": 0.07779056386651323,
+        "histogram": [
+          161.0,
+          147.0,
+          88.0,
+          71.0,
+          45.0,
+          70.0,
+          157.0,
+          3606.0
+        ]
+      },
+      "ocr_result": "unknown",
+      "correct_rank": "3",
+      "confidence": 1.0
+    },
+    "pattern_10": {
+      "features": {
+        "mean_intensity": 229.65818181818182,
+        "std_intensity": 47.82562527618276,
+        "size": [
+          80,
+          55
+        ],
+        "aspect_ratio": 0.6875,
+        "contrast_ratio": 0.20824699079976977,
+        "edge_density": 0.07886363636363636,
+        "histogram": [
+          0.0,
+          0.0,
+          267.0,
+          118.0,
+          79.0,
+          85.0,
+          188.0,
+          3663.0
+        ]
+      },
+      "ocr_result": "unknown",
+      "correct_rank": "5",
+      "confidence": 1.0
+    },
+    "pattern_11": {
+      "features": {
+        "mean_intensity": 207.5229846768821,
+        "std_intensity": 75.95634604688196,
+        "size": [
+          79,
+          57
+        ],
+        "aspect_ratio": 0.7215189873417721,
+        "contrast_ratio": 0.36601413653117837,
+        "edge_density": 0.10815012214079503,
+        "histogram": [
+          344.0,
+          217.0,
+          120.0,
+          110.0,
+          92.0,
+          105.0,
+          282.0,
+          3233.0
+        ]
+      },
+      "ocr_result": "unknown",
+      "correct_rank": "7",
+      "confidence": 1.0
+    },
+    "pattern_12": {
+      "features": {
+        "mean_intensity": 179.6105461393597,
+        "std_intensity": 73.96727353067958,
+        "size": [
+          45,
+          59
+        ],
+        "aspect_ratio": 1.3111111111111111,
+        "contrast_ratio": 0.41182032525689455,
+        "edge_density": 0.2768361581920904,
+        "histogram": [
+          66.0,
+          99.0,
+          252.0,
+          436.0,
+          276.0,
+          142.0,
+          177.0,
+          1207.0
+        ]
+      },
+      "ocr_result": "unknown",
+      "correct_rank": "Q",
+      "confidence": 1.0
+    },
+    "pattern_13": {
+      "features": {
+        "mean_intensity": 228.2497982243745,
+        "std_intensity": 50.73465279181496,
+        "size": [
+          42,
+          59
+        ],
+        "aspect_ratio": 1.4047619047619047,
+        "contrast_ratio": 0.22227687904434287,
+        "edge_density": 0.1327683615819209,
+        "histogram": [
+          2.0,
+          3.0,
+          102.0,
+          110.0,
+          120.0,
+          81.0,
+          98.0,
+          1962.0
+        ]
+      },
+      "ocr_result": "unknown",
+      "correct_rank": "5",
+      "confidence": 1.0
+    }
+  },
+  "confidence_thresholds": {},
+  "preprocessing_preferences": {
+    "4": {},
+    "5": {},
+    "3": {},
+    "7": {},
+    "Q": {}
+  }
+}

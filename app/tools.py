@@ -4,6 +4,7 @@ from datetime import datetime
 from PIL import Image
 import pytesseract
 import os
+import json
 import win32gui
 import win32ui
 from ctypes import windll
@@ -15,67 +16,46 @@ import models
 def readPlayerCards(filename: str) -> list:
     cards = []
 
-    cards_diff = 37
-    card1 = [285, 296, 298, 312]
-    card2 = [285+cards_diff, 296+cards_diff, 298, 312]
-
     image = cv2.imread(filename)
-    # image = cv2.imread("105255_095302.png")
+    h, w = image.shape[:2]
 
-    card1 = image[card1[2]:card1[3], card1[0]:card1[1]]
-    card2 = image[card2[2]:card2[3], card2[0]:card2[1]]
+    rects = __rects_from_cfg("player", w, h)
+    if len(rects) >= 2:
+        x1, y1, x2, y2 = rects[0]
+        x3, y3, x4, y4 = rects[1]
+        card1 = image[y1:y2, x1:x2]
+        card2 = image[y3:y4, x3:x4]
 
-    # if card not on table yet
-    if emptyCard(card2):
-        pass
-    else:
-        cards.append(cardInfo(card1))
-        cards.append(cardInfo(card2))
+        # if card not on table yet (use orange felt detection)
+        if not emptyCard(card2):
+            cards.append(cardInfo(card1))
+            cards.append(cardInfo(card2))
 
     return cards
 
 def readTableCards(filename: str) -> list:
     cards = []
 
-    # y position for cards on table don't change
-    cards_y1, cards_y2 = 174, 190
-
-    # x changes by 39 px right
-    cards_diff = 39
-    
-    # hardcoded card 1 x position
-    table_cards = [226, 237]
-
-    # hardcoded floop, turn and river positions
-    for i in range(1,5):
-        table_cards.append(table_cards[0] + cards_diff * i)
-        table_cards.append(table_cards[1] + cards_diff * i)
-
     image = cv2.imread(filename)
-    
-    for i in range(0,10,2):
-        #that can be improved, card "10" has other coords
-        if i == 6 or i == 4:
-            card = image[cards_y1:cards_y2, table_cards[i]-2:table_cards[i+1]]
-        elif i == 8:
-            card = image[cards_y1:cards_y2, table_cards[i]-2:table_cards[i+1]-3]
-        else:
-            card = image[cards_y1:cards_y2, table_cards[i]:table_cards[i+1]]
+    h, w = image.shape[:2]
 
-        # if card not on table yet
-        if not emptyCard(card):
-            cards.append(cardInfo(card))
+    rects = __rects_from_cfg("board", w, h)
+    for x1, y1, x2, y2 in rects:
+        card_roi = image[y1:y2, x1:x2]
+        if not emptyCard(card_roi):
+            cards.append(cardInfo(card_roi))
 
     return cards
 
 
 def emptyCard(img) -> bool:
-    img = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
-    orange_lower = np.array([10, 100, 20], np.uint8) 
+    img_hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
+    orange_lower = np.array([10, 100, 20], np.uint8)
     orange_upper = np.array([25, 255, 255], np.uint8)
-    orange_mask = cv2.inRange(img, orange_lower, orange_upper) 
-    if len(np.argwhere(orange_mask)) > 100:
-        return True
+    orange_mask = cv2.inRange(img_hsv, orange_lower, orange_upper)
+    orange_ratio = float(np.count_nonzero(orange_mask)) / max(1, img.shape[0] * img.shape[1])
+    # Original limiar era ~100/176 ~= 0.57
+    return orange_ratio > 0.55
 
 pytesseract.pytesseract.tesseract_cmd = settings.tesseract_path
 
@@ -84,8 +64,12 @@ def __searchHwnds(name: str) -> list:
     Searches for windows by partial name and returns list of hwnd
     """
     hwnds = []
+    needle = name.lower()
     def foreach_window(hwnd, lParam):
-        if name in win32gui.GetWindowText(hwnd):
+        title = win32gui.GetWindowText(hwnd)
+        if not title:
+            return
+        if needle in title.lower():
             hwnds.append(hwnd)
     win32gui.EnumWindows(foreach_window, None)
     return hwnds
@@ -113,7 +97,11 @@ def grabScreen(windows: list) -> list:
 
         saveDC.SelectObject(saveBitMap)
 
-        result = windll.user32.PrintWindow(hwnd, saveDC.GetSafeHdc(), 0)
+        # Tenta renderizar conteúdo completo (2). Em alguns ambientes retorna 0.
+        result = windll.user32.PrintWindow(hwnd, saveDC.GetSafeHdc(), 2)
+        if result != 1:
+            # Fallback para modo antigo
+            result = windll.user32.PrintWindow(hwnd, saveDC.GetSafeHdc(), 0)
 
         bmpinfo = saveBitMap.GetInfo()
         bmpstr = saveBitMap.GetBitmapBits(True)
@@ -214,31 +202,91 @@ def __getCardColor(image) -> models.Colors:
     return models.Colors.Error
 
 def __checkRed(img) -> bool:
-    red_lower = np.array([136, 87, 111], np.uint8) 
-    red_upper = np.array([180, 255, 255], np.uint8) 
-    red_mask = cv2.inRange(img, red_lower, red_upper) 
-    if len(np.argwhere(red_mask)) > 30:
-        return True
+    red_lower = np.array([136, 87, 111], np.uint8)
+    red_upper = np.array([180, 255, 255], np.uint8)
+    red_mask = cv2.inRange(img, red_lower, red_upper)
+    ratio = float(np.count_nonzero(red_mask)) / max(1, img.shape[0] * img.shape[1])
+    return ratio > 0.17
         
-def __checkGreen(img) -> bool:  
-    green_lower = np.array([25, 52, 72], np.uint8) 
-    green_upper = np.array([102, 255, 255], np.uint8) 
-    green_mask = cv2.inRange(img, green_lower, green_upper) 
-    if len(np.argwhere(green_mask)) > 30:
-        return True
+def __checkGreen(img) -> bool:
+    green_lower = np.array([25, 52, 72], np.uint8)
+    green_upper = np.array([102, 255, 255], np.uint8)
+    green_mask = cv2.inRange(img, green_lower, green_upper)
+    ratio = float(np.count_nonzero(green_mask)) / max(1, img.shape[0] * img.shape[1])
+    return ratio > 0.17
 
 def __checkBlue(img) -> bool:
-    blue_lower = np.array([94, 80, 2], np.uint8) 
-    blue_upper = np.array([120, 255, 255], np.uint8) 
+    blue_lower = np.array([94, 80, 2], np.uint8)
+    blue_upper = np.array([120, 255, 255], np.uint8)
     blue_mask = cv2.inRange(img, blue_lower, blue_upper)
-    if len(np.argwhere(blue_mask)) > 30:
-        return True
+    ratio = float(np.count_nonzero(blue_mask)) / max(1, img.shape[0] * img.shape[1])
+    return ratio > 0.17
 
-#more tests to black mask are requied
 def __checkBlack(img) -> bool:
-    black_lower = np.array([0, 0, 0], np.uint8) 
-    black_upper = np.array([50, 50, 50], np.uint8) 
-    black_mask = cv2.inRange(img, black_lower, black_upper) 
-    if len(np.argwhere(black_mask)) > 20:
-        return True
+    black_lower = np.array([0, 0, 0], np.uint8)
+    black_upper = np.array([50, 50, 50], np.uint8)
+    black_mask = cv2.inRange(img, black_lower, black_upper)
+    ratio = float(np.count_nonzero(black_mask)) / max(1, img.shape[0] * img.shape[1])
+    return ratio > 0.114
 
+# -----------------
+# ROI configuration
+# -----------------
+
+_ROI_CONFIG_CACHE = None
+
+
+def __load_roi_config():
+    global _ROI_CONFIG_CACHE
+    if _ROI_CONFIG_CACHE is not None:
+        return _ROI_CONFIG_CACHE
+    try:
+        cfg_path = os.path.join(os.path.dirname(__file__), "roi_config.json")
+        with open(cfg_path, "r", encoding="utf-8") as f:
+            _ROI_CONFIG_CACHE = json.load(f)
+    except Exception:
+        _ROI_CONFIG_CACHE = None
+    return _ROI_CONFIG_CACHE
+
+
+def __rects_from_cfg(section_key: str, img_w: int, img_h: int):
+    cfg = __load_roi_config()
+    if not cfg or section_key not in cfg:
+        # fallback to original hardcoded positions assuming 640x540
+        if section_key == "player":
+            # original rects
+            rects = []
+            # [x1,x2,y1,y2] -> convert to x1,y1,x2,y2
+            r1 = [285, 296, 298, 312]
+            diff = 37
+            r2 = [285 + diff, 296 + diff, 298, 312]
+            for r in (r1, r2):
+                rects.append((r[0], r[2], r[1], r[3]))
+            return rects
+        if section_key == "board":
+            rects = []
+            cards_y1, cards_y2 = 174, 190
+            cards_diff = 39
+            x1, x2 = 226, 237
+            for i in range(5):
+                left = x1 + cards_diff * i
+                right = x2 + cards_diff * i
+                rects.append((left, cards_y1, right, cards_y2))
+            return rects
+
+    section = cfg[section_key]
+    top = section["top"]
+    height = section["height"]
+    left = section["left"]
+    width = section["width"]
+    step_x = section["step_x"]
+    count = section["count"]
+
+    rects = []
+    for i in range(count):
+        x = int(round((left + i * step_x) * img_w))
+        y = int(round(top * img_h))
+        w = int(round(width * img_w))
+        h = int(round(height * img_h))
+        rects.append((x, y, x + w, y + h))
+    return rects
